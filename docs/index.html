@@ -1,437 +1,568 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trading Command Suite — early alpha screenshots</title>
-<meta name="description" content="Screenshots from the early alpha of Trading Command Suite — a modular trading analysis and automation platform. Images are from an early build and the app has moved on a long way since.">
-
+<title>Trading Command Suite — algorithmic trading &amp; portfolio platform</title>
+<meta name="description" content="Self-hosted algorithmic trading platform. Scoring engine, protocol-gated signals, per-trade decision trail, backtesting lab. Source available on request. Not financial advice — test on a demo account.">
+<link rel="canonical" href="https://fifecic.github.io/trading-command-suite-free/">
+<link rel="icon" href="showcase/assets/logo.png" type="image/png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <!--
-  ===========================================================================================
-  PUBLISHING NOTES (updated 2026-09-29)
-
-  LINKS — all live, no placeholders remain:
-    Discord  https://discord.gg/8gRFkhbbfg        (also the tester channel — see below)
-    Reddit   https://www.reddit.com/r/TradingCommandSuite/
-
-  OTHER-SITE LINKS REMOVED 2026-09-29 at the owner's instruction: that site has no registration or
-  community yet, so every link to it pointed somewhere that could not receive anyone. GitHub Pages
-  is the home for now.
-
-  THE TESTER PATH IS THE DISCORD, NOT A FORM. A separate site cannot host a form yet, and a GitHub
-  Issue Form is the wrong tool here — it creates a PUBLIC issue, so an applicant's contact details
-  would be world-readable. A hosted form can be added later without changing this page's structure.
-
-  Authority for publishing these images: the owner authorised them on 2026-09-28, overriding the
-  "no META.Stack technicals exposed" boundary set by FREE-EDITION-PLAN.md §3.5 and decision O6.
-  See website/SCREENSHOT-PUBLICATION-AUTHORISATION.md for what that superseded and why.
-
-  NUMBERS ARE DELIBERATE FLOORS. The live counts on 2026-09-29 were 105 directives and 52
-  protocols. The page says "more than 100" and "more than 50" — rounded down on purpose, per the
-  owner's rule, so the figure stays true as the app grows and never needs chasing.
-  ===========================================================================================
+  ⚠️ og:image and og:url MUST be absolute. A relative `showcase/assets/logo.png` resolves fine in a
+  browser and resolves to nothing in a link preview — so every share on Discord, Reddit or X would
+  have shown a blank card while looking correct locally.
 -->
+<meta property="og:site_name" content="Trading Command Suite">
+<meta property="og:title" content="Trading Command Suite — algorithmic trading platform">
+<meta property="og:description" content="A scoring engine built from named rules, protocol-gated signals, and a per-trade decision trail. Not configured to profit by default — test on a demo account.">
+<meta property="og:url" content="https://fifecic.github.io/trading-command-suite-free/">
+<meta property="og:image" content="https://fifecic.github.io/trading-command-suite-free/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trading Command Suite — the scoring ladder, with protocols ranked by composite score">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trading Command Suite — algorithmic trading platform">
+<meta name="twitter:description" content="Scoring engine, protocol-gated signals, per-trade decision trail. Not financial advice — test on a demo account.">
+<meta name="twitter:image" content="https://fifecic.github.io/trading-command-suite-free/social-card.png">
+<meta name="twitter:image:alt" content="The scoring ladder: protocols ranked by composite score, with each directive's contribution">
+<!--
+  Landing page for GitHub Pages. Published from master:/site.
 
+  ⚠️ IT BORROWS THE APP'S OWN PALETTE — black (#000) with the teal accent (#14b8b9) — because the
+  page was previously a light, single-column document that did not look like the product. Colours here
+  are copied from `src/index.css`, and the accent is the app's WCAG-boosted value (5.3:1 on black), so
+  "matching the app" and "readable" are the same choice rather than a compromise. Dark only: the app
+  is dark-first, and a light variant of this page would be a different product's identity.
+
+  ⚠️ NO CDN, NO FONTS, NO TRACKERS, NO FRAMEWORK. This must render from the repository alone: a
+  project that asks people to self-host should not phone out from its own front page. Every image is a
+  real screenshot that ships in `site/showcase/assets/`.
+
+  ⚠️ THE DISCLAIMER IS A SUMMARY AND A LINK, NOT A COPY. The canonical text is DISCLAIMER.md in the
+  repository. Two copies of the same legal text drift, and the copy a user accepted is the one that
+  matters.
+
+  ⚠️ THE RISK BLOCK IS ABOVE THE FOLD AND CANNOT BE DISMISSED — it sits directly under the hero, before
+  any feature claim. A warning that can be closed is a warning most readers never see.
+
+  ⚠️ EVERY `data-fact` VALUE IS CHECKED against docs/generated-facts.json by
+  scripts/validate-site-links.cjs in `prebuild`. Change the page and not the facts and the build fails,
+  naming both numbers. Do not "just update the HTML".
+-->
 <style>
-  /* Palette taken from the product's own light theme (website/light-theme-reference.md) so the
-     brochure matches the app rather than inventing a second identity. */
   :root {
-    --bg: #f4f7fb;
-    --ink: #0f172a;
-    --ink-soft: #334155;
-    --panel: #ffffff;
-    --line: #d9e2ec;
-    --accent: #0b7d7e;          /* darkened from the app's #0ea5a6 to clear 4.5:1 on white */
-    --accent-soft: #0ea5a6;
-    --shadow-card: 0 10px 24px rgba(15, 23, 42, 0.08);
-    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --radius: 14px;
+    color-scheme: dark;
+    --bg: #000000;
+    --panel: #0a0d11;
+    --panel-2: #11161c;
+    --ink: #e5e7eb;
+    --ink-soft: #a1a9b5;
+    --accent: #14b8b9;      /* the app's accent, already boosted for AA body text on black */
+    --accent-soft: #2dd4bf;
+    --border: #242b34;
+    --risk: #ff6b5e;
+    --risk-bg: #1c0f0e;
+    --risk-ink: #ffd9d5;
+    --radius: 12px;
+    --max: 74rem;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background:
-      radial-gradient(circle at 18% 12%, rgba(14, 165, 166, 0.08) 0%, var(--bg) 55%),
-      var(--bg);
+    background: var(--bg);
     color: var(--ink);
-    font-family: var(--font-body);
-    line-height: 1.6;
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px 72px; }
-  a { color: var(--accent); }
-  a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+  /* ⚠️ `height: auto` IS LOAD-BEARING, not tidiness. Every screenshot carries width/height attributes
+     so the browser can reserve space before the image loads; without this rule the attribute height
+     is applied while `max-width: 100%` shrinks the width, and the picture renders SQUASHED-TALL.
+     Measured 2026-11-03 on the gallery: 1600x1000 sources drawn at roughly 4:3 instead of 16:10. */
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent-soft); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--accent); color: #06222a;
+                padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; }
+
+  /* ── Header: sticky, thin, one obvious action ─────────────────────────────────────────────── */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
   }
+  .top .wrap { display: flex; align-items: center; gap: 1rem; min-height: 60px; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); }
+  .brand img { width: 26px; height: 26px; border-radius: 6px; }
+  .top nav { margin-left: auto; display: flex; align-items: center; gap: 1.1rem; font-size: 0.9rem; }
+  .top nav a { color: var(--ink-soft); }
+  .top nav a:hover { color: var(--ink); }
+  /* ⚠️ 44px, not 40: the smallest comfortable touch target. Measured 2026-11-03 — at the old padding
+     the GitHub button was 40px tall, which is above the WCAG 2.2 minimum (24px) but below the size
+     that is actually easy to hit on a phone. */
+  .ghost { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem;
+           border: 1px solid var(--border); border-radius: 8px; color: var(--ink) !important; }
+  .ghost:hover { border-color: var(--accent); text-decoration: none; }
 
-  header.hero { padding: 40px 0 8px; }
-  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-  .brand img { width: 52px; height: 52px; }
-  .brand span { font-weight: 700; letter-spacing: 0.02em; }
-  h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 12px; }
-  h2 { font-size: 1.3rem; margin: 44px 0 10px; }
-  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
-  .lede { font-size: 1.08rem; color: var(--ink-soft); max-width: 62ch; }
-
-  .banner {
-    display: flex; gap: 12px; align-items: flex-start;
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    border-left-width: 6px;
-    border-radius: 10px; padding: 14px 16px; margin: 22px 0 0;
-    color: #7c2d12;
+  /* ── Hero: copy on the left, a REAL screenshot on the right ───────────────────────────────── */
+  .hero { padding: 4rem 0 2.5rem; position: relative; overflow: hidden; }
+  .hero::before {
+    /* A single teal glow behind the product shot. Cheap (one radial gradient), no image, no JS. */
+    content: ""; position: absolute; inset: -20% 0 auto 40%; height: 34rem;
+    background: radial-gradient(60% 60% at 50% 40%, rgba(20,184,185,0.20), transparent 70%);
+    pointer-events: none;
   }
-  .banner strong { display: block; }
-  .banner p { margin: 2px 0 0; font-size: 0.95rem; }
-
-  nav.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+  h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.08; margin: 0 0 1rem; letter-spacing: -0.02em; }
+  h1 .teal { color: var(--accent-soft); }
+  .lede { font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--ink-soft); margin: 0 0 1.6rem; max-width: 34rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
   .cta {
-    display: inline-block; padding: 11px 18px; border-radius: 999px;
-    background: var(--accent); color: #fff; text-decoration: none;
-    font-weight: 600; font-size: 0.95rem; border: 1px solid var(--accent);
-    min-height: 44px;
+    display: inline-block; padding: 0.7rem 1.15rem; border-radius: 9px; font-weight: 650;
+    background: var(--accent); color: #04252a; border: 1px solid var(--accent);
   }
-  .cta:hover { background: #096a6b; }
-  .cta.secondary { background: transparent; color: var(--accent); }
-  .cta.secondary:hover { background: rgba(14, 165, 166, 0.1); }
-
-  section.card {
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow-card);
-    padding: 22px 24px; margin-top: 22px;
+  .cta:hover { background: var(--accent-soft); text-decoration: none; }
+  .cta.secondary { background: transparent; color: var(--ink); border-color: var(--border); }
+  .cta.secondary:hover { border-color: var(--accent); text-decoration: none; }
+  .micro { margin: 1.1rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .shot-frame {
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    background: var(--panel); box-shadow: 0 24px 60px rgba(0,0,0,0.55);
   }
+  .shot-frame img { width: 100%; height: auto; }
+  .shot-cap { font-size: 0.78rem; color: var(--ink-soft); padding: 0.55rem 0.8rem; border-top: 1px solid var(--border); }
 
-  dl.terms { margin: 0; }
-  dl.terms dt { font-weight: 700; margin-top: 14px; }
-  dl.terms dt:first-of-type { margin-top: 0; }
-  dl.terms dd { margin: 2px 0 0; color: var(--ink-soft); }
-  .note { font-size: 0.94rem; color: var(--ink-soft); }
-  .note.mistake {
-    background: rgba(59, 130, 246, 0.07);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    border-radius: 10px; padding: 12px 14px; margin-top: 16px;
+  /* ── Risk: an unmissable strip, not a wall ─────────────────────────────────────────────────── */
+  .risk { border-top: 1px solid #4a1d18; border-bottom: 1px solid #4a1d18; background: var(--risk-bg); padding: 1.35rem 0; }
+  .risk .wrap { display: grid; grid-template-columns: 2rem 1fr; gap: 1rem; }
+  .risk-icon { font-size: 1.4rem; line-height: 1.2; }
+  .risk h2 { margin: 0 0 0.4rem; font-size: 1rem; color: var(--risk-ink); letter-spacing: 0.01em; }
+  .risk p, .risk li { color: var(--risk-ink); font-size: 0.9rem; }
+  .risk p { margin: 0 0 0.4rem; }
+  .risk ul { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; }
+  .risk strong { color: #fff; }
+
+  /* ── Numbers ───────────────────────────────────────────────────────────────────────────────── */
+  section { padding: 3.5rem 0; }
+  .eyebrow { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem; }
+  h2 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); margin: 0 0 0.6rem; letter-spacing: -0.01em; }
+  .section-sub { color: var(--ink-soft); margin: 0 0 1.8rem; max-width: 44rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none;
+           background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .facts li { background: var(--panel); padding: 1.15rem 1.25rem; }
+  .fact-value { display: block; font-size: 1.9rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent-soft); }
+  .fact-label { display: block; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.45rem; }
+
+  /* ── Feature cards ─────────────────────────────────────────────────────────────────────────── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  .card { padding: 1.4rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+  .card:hover { border-color: #35404d; }
+  .card h3 { margin: 0 0 0.5rem; font-size: 1.02rem; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+  .icon { width: 30px; height: 30px; margin-bottom: 0.9rem; color: var(--accent); }
+
+  /* ── Screenshot gallery ────────────────────────────────────────────────────────────────────── */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+  .gallery figure { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+  .gallery img { width: 100%; height: auto; }   /* the explicit form of the global rule above */
+  .gallery figcaption { padding: 0.6rem 0.85rem; font-size: 0.82rem; color: var(--ink-soft); border-top: 1px solid var(--border); }
+
+  /* ── Walkthrough video ─────────────────────────────────────────────────────────────────────── */
+  /* ⚠️ A LINK, NOT AN EMBED — an <iframe> would make this page phone out to YouTube on load, which
+     the note in <head> forbids. The thumbnail ships in site/showcase/assets and carries its own play
+     badge, so the video affordance survives without a third-party player. */
+  .watch { margin: 0 0 1.4rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+  .watch a { display: block; }
+  .watch img { width: 100%; height: auto; }
+  .watch figcaption { padding: 0.6rem 0.85rem; font-size: 0.82rem; color: var(--ink-soft); border-top: 1px solid var(--border); }
+
+  /* ── Install tracks ────────────────────────────────────────────────────────────────────────── */
+  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+  .track { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1.3rem; background: var(--panel); }
+  .track h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+  .track .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+  .track p { color: var(--ink-soft); font-size: 0.9rem; margin: 0.5rem 0 0; }
+
+  /* ── Honesty pair ──────────────────────────────────────────────────────────────────────────── */
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+  .pair article { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.3rem; background: var(--panel); }
+  .pair h3 { margin: 0 0 0.6rem; font-size: 0.95rem; }
+  .pair ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.9rem; }
+  .pair li { margin: 0.35rem 0; }
+  .yes h3 { color: var(--accent-soft); }
+  .no h3 { color: var(--risk); }
+
+  /* ── Footer ────────────────────────────────────────────────────────────────────────────────── */
+  footer { border-top: 1px solid var(--border); padding: 2.5rem 0 3rem; color: var(--ink-soft); font-size: 0.86rem; }
+  footer .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+  footer h4 { margin: 0 0 0.6rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  footer a { color: var(--ink-soft); }
+  footer a:hover { color: var(--accent-soft); }
+  .aside { color: var(--ink-soft); font-style: italic; }
+
+  @media (max-width: 860px) {
+    .hero { padding-top: 2.5rem; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .top nav a:not(.ghost) { display: none; }   /* one action stays: GitHub */
+    footer .cols { grid-template-columns: 1fr 1fr; }
   }
-
-  .gallery { display: grid; gap: 26px; grid-template-columns: 1fr; margin-top: 20px; }
-  @media (min-width: 720px) { .gallery { grid-template-columns: 1fr 1fr; } }
-  figure { margin: 0; }
-  figure img {
-    width: 100%; height: auto; display: block;
-    border: 1px solid var(--line); border-radius: 10px; background: #fff;
-  }
-  figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--ink-soft); }
-  figcaption b { color: var(--ink); }
-
-  table.status { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.94rem; }
-  table.status th, table.status td {
-    text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top;
-  }
-  table.status th { width: 38%; font-weight: 600; }
-
-  footer.end { margin-top: 40px; font-size: 0.88rem; color: var(--ink-soft); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero">
-    <div class="brand">
-      <img src="assets/logo.png" alt="Trading Command Suite logo" width="52" height="52">
-      <span>Trading Command Suite</span>
-    </div>
-
-    <h1>A trading platform that shows you its reasoning</h1>
-    <p class="lede">
-      Trading Command Suite analyses markets with a library of small, named rules, scores the results
-      into ranked opportunities, and can act on them automatically. Below is what it looks like.
-    </p>
-
-    <div class="banner" role="note">
-      <div>
-        <strong>⚠️ These screenshots are from an EARLY ALPHA build.</strong>
-        <p>
-          They are published on purpose, warts and all, so you can see how much ground a tool like
-          this covers. The app has moved on a great deal since these were captured — layout, speed
-          and daily workflow have all been reworked — and it is still under active development,
-          tested by a small invited group. Treat every image as <em>where we were</em>, not where
-          we are.
-        </p>
-      </div>
-    </div>
-
-    <nav class="cta-row" aria-label="Follow the project">
-      <a class="cta" href="https://discord.gg/8gRFkhbbfg">Join the Discord</a>
-      <a class="cta" href="https://www.reddit.com/r/TradingCommandSuite/">Discuss on Reddit</a>
-      <a class="cta secondary" href="#testers">Become a tester</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="showcase/assets/logo.png" alt="" width="26" height="26">Trading Command Suite</a>
+    <nav aria-label="Main">
+      <a href="#what">What it does</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="#coming">Coming</a>
+      <a href="support/">Support</a>
+      <a class="ghost" href="#access">Get access</a>
     </nav>
-    <p class="note">
-      We are inviting testers while the platform is in alpha. Applications are open to anyone —
-      see <a href="#testers">who we are looking for</a>.
-    </p>
-  </header>
+  </div>
+</header>
 
-  <main>
+<main id="main">
 
-    <section class="card" id="purpose" aria-labelledby="h-purpose">
-      <h2 id="h-purpose">What you are looking at</h2>
-      <p>
-        The analysis layer is a library of <b>more than 100 named directives</b> — small, single-purpose
-        rules such as “this instrument is oversold” — grouped into <b>more than 50 protocols</b>, each of
-        which asks one specific question of the market. The screenshots below show what that looks like
-        in practice.
-      </p>
-      <p class="note">
-        <b>Written for:</b> traders who are curious what a purpose-built analysis platform looks like.
-        No prior knowledge of this app is assumed — the handful of words its screens use are defined
-        just below. If you already build systems, skip to the
-        <a href="#gallery">gallery</a>: the interesting part is how the pieces compose.
-      </p>
-    </section>
-
-    <section class="card" id="terms" aria-labelledby="h-terms">
-      <h2 id="h-terms">The words on the screens</h2>
-      <dl class="terms">
-        <dt>Directive</dt>
-        <dd>A single named rule — “this instrument looks oversold”, “momentum is fading”. Each one
-          looks at the market and reports what it found. Directives are the small pieces.</dd>
-
-        <dt>Protocol</dt>
-        <dd>A chosen set of directives that answers a specific question, such as
-          “is there a long opportunity in gold this afternoon?”. Protocols are the opinion.</dd>
-
-        <dt>Scoring</dt>
-        <dd>Running a protocol over a symbol and turning the directives that fired into one
-          comparable number, so that many symbols and many protocols can be ranked against each
-          other instead of being read one at a time.</dd>
-
-        <dt>Signal</dt>
-        <dd>The ranked result — what the platform thinks is worth your attention right now, and in
-          which direction.</dd>
-
-        <dt>Watchlist</dt>
-        <dd>The list of symbols you asked it to keep an eye on.</dd>
-
-        <dt>MetaStack</dt>
-        <dd>A complete assembled unit: which symbols to watch, which protocol judges them, how the
-          score is used, and which trading strategy acts on it. It is the thing that can be rated,
-          versioned and compared.</dd>
-      </dl>
-
-      <div class="note mistake">
-        <b>Common mistake:</b> reading a score as a forecast. It is a <em>ranking</em> — it tells you
-        what stood out from the rest of the list, not what the market will do.
-        <b>Quick check:</b> if a screen shows a number, ask “compared to what?”. Every one of them is
-        comparative.
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">A scoring engine you can <span class="teal">audit</span>, not a black box.</h1>
+        <p class="lede">Self-hosted algorithmic trading. Protocols are built from named
+        directives, each with its own weight — and every order carries a trail back to the rule that
+        caused it.</p>
+        <div class="cta-row">
+          <a class="cta" href="showcase/">See what it looks like &rarr;</a>
+          <a class="cta secondary" href="#access">Get access</a>
+        </div>
+        <p class="micro">Runs on your machine · no telemetry · source available on request · alpha, and honest about it</p>
       </div>
-    </section>
-
-    <h2 id="gallery-heading">The screens</h2>
-    <p class="note">
-      17 captures from the alpha build, in no particular order. Every image is a real screen; none
-      is a mockup.
-    </p>
-
-    <div class="gallery" role="list">
-
-      <figure role="listitem">
-        <img src="assets/scoring-ladder.png" alt="Scoring Ladder screen: a list of active protocols on the left and ranked symbol cards showing signal and opportunity scores on the right." loading="lazy" width="1200">
-        <figcaption><b>Scoring Ladder.</b> The centre of the app — protocols on the left, the ranked
-          opportunities they produced on the right. This is where many symbols are compared at once.</figcaption>
+      <figure class="shot-frame">
+        <img src="showcase/assets/scoring-ladder.png" width="1891" height="904"
+             alt="The scoring ladder: protocols ranked by composite score, with each directive's contribution beside it.">
+        <figcaption class="shot-cap">The scoring ladder — every protocol's composite, and what earned it.</figcaption>
       </figure>
-
-      <figure role="listitem">
-        <img src="assets/signals.png" alt="Signals screen showing ranked trading opportunities as cards." loading="lazy" width="1200">
-        <figcaption><b>Signals.</b> The same analysis presented as opportunities rather than
-          instrument rankings — the view you would actually trade from.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/signal-card.png" alt="A single signal shown in detail." loading="lazy" width="1200">
-        <figcaption><b>Signal Card.</b> One opportunity opened up. The point of the platform is that
-          this view can explain <em>why</em>, rule by rule, rather than just asserting a direction.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/protocols-ladder.png" alt="Protocols Ladder screen ranking protocols." loading="lazy" width="1200">
-        <figcaption><b>Protocols Ladder.</b> Many protocols judged against each other on the same
-          instrument — useful for seeing which approach currently fits the market.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/symbols-ladder.png" alt="Symbols Ladder screen ranking symbols." loading="lazy" width="1200">
-        <figcaption><b>Symbols Ladder.</b> The reverse angle: one protocol, every symbol, ranked.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/directives-registry.png" alt="Directives Registry listing the available rules." loading="lazy" width="1200">
-        <figcaption><b>Directives Registry.</b> The rule library. Every analysis in the app is built
-          from these named pieces.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/protocols-registry.png" alt="Protocols Registry listing the available protocols." loading="lazy" width="1200">
-        <figcaption><b>Protocols Registry.</b> The library of assembled protocols — the opinions the
-          platform can form.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/create-strategy.png" alt="Create Strategy screen for assembling a new strategy." loading="lazy" width="1200">
-        <figcaption><b>Create Strategy.</b> Where the pieces are assembled into something that can act.
-          This screen has changed substantially since this capture.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/metastack-status.png" alt="MetaStack Status screen showing assembled units and their state." loading="lazy" width="1200">
-        <figcaption><b>MetaStack Status.</b> The assembled units and what each is doing right now.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/screener.png" alt="Screener screen filtering instruments by criteria." loading="lazy" width="1200">
-        <figcaption><b>Screener.</b> Narrowing a large universe down before any ranking happens.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/active-symbols.png" alt="Active Symbols screen listing instruments currently being tracked." loading="lazy" width="1200">
-        <figcaption><b>Active Symbols.</b> What is currently being watched, and its state.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/watchlists.png" alt="Watchlists screen managing groups of symbols." loading="lazy" width="1200">
-        <figcaption><b>Watchlists.</b> Grouping instruments so different strategies can look at
-          different parts of the market.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/risk-controls.png" alt="Risk Controls screen showing limits and safeguards." loading="lazy" width="1200">
-        <figcaption><b>Risk Controls.</b> The limits and safeguards that sit in front of anything
-          automatic. Deliberately a first-class screen, not a settings page.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/news-intel.png" alt="News Intel screen showing news items and their context." loading="lazy" width="1200">
-        <figcaption><b>News Intel.</b> Headlines kept beside the analysis, so an event is visible
-          rather than surprising.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/capability-map.png" alt="Capability Map screen describing what the platform can do." loading="lazy" width="1200">
-        <figcaption><b>Capability Map.</b> The app describing itself — which parts exist and how complete
-          each one is. Most software does not tell you this.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/notes.png" alt="Notes screen." loading="lazy" width="1200">
-        <figcaption><b>Notes.</b> A research record that sits inside the tool instead of in a separate
-          document.</figcaption>
-      </figure>
-
-      <figure role="listitem">
-        <img src="assets/alpha-extra.png" alt="A start-up screen showing a progress checklist of the app's own services as they load." loading="lazy" width="1200">
-        <figcaption><b>Start-up / readiness screen.</b> There is no login — this is the screen shown
-          while the app loads, so you can see at a glance that the database, data providers and
-          services are up before you trust anything on screen.</figcaption>
-      </figure>
-
     </div>
+  </section>
 
-    <section class="card" id="alpha" aria-labelledby="h-alpha">
-      <h2 id="h-alpha">This is early alpha — here is what that means</h2>
-      <p>
-        The screenshots are honest, and that is partly the point: this is a large surface, some of it
-        unfinished. What has changed since these captures, and what changes next:
-      </p>
-      <ul>
-        <li><b>Looks.</b> Layout, spacing and typography have been substantially reworked, and
-          continue to be.</li>
-        <li><b>Focus.</b> Screens that were research instruments are becoming daily tools — fewer
-          numbers, more decisions.</li>
-        <li><b>Completeness.</b> Some pages visible here are deliberately incomplete, and the app is
-          meant to say so rather than hide it.</li>
-        <li><b>Stability.</b> It runs against demo accounts. It is not offered as something to trade
-          real money with yet.</li>
+  <!-- ⚠️ Above the fold, before any claim, and not dismissible. See the note in <head>. -->
+  <section class="risk" aria-labelledby="risk-heading">
+    <div class="wrap">
+      <div class="risk-icon" aria-hidden="true">🛑</div>
+      <div>
+        <h2 id="risk-heading">Read this before you connect an account</h2>
+        <p><strong>This software is not financial advice, and it is not configured to profit by default.</strong></p>
+        <ul>
+          <li>No strategy it ships with has been shown to be profitable. It is pre-release: behaviour changes without notice.</li>
+          <li>Defects that produce <em>plausible output with no error</em> have existed here. A number on screen is not evidence it is the right number.</li>
+          <li><strong>Use a demo account</strong> until you can explain every order the system places.</li>
+        </ul>
+        <p>The full terms are the canonical
+          <a href="https://github.com/FifeCIC/trading-command-suite-free/blob/main/DISCLAIMER.md">financial disclaimer</a>.
+          Connecting a funded account is taken as accepting them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <p class="eyebrow">By the numbers</p>
+      <h2 id="numbers-title">Measured from the repository, on every build</h2>
+      <p class="section-sub">Taken from the code by <code>docs-facts.cjs</code> and checked by the build — not typed from memory.</p>
+      <ul class="facts">
+        <li><span class="fact-value" data-fact="directiveFiles">93</span><span class="fact-label">directive implementations</span></li>
+        <li><span class="fact-value" data-fact="providerAdapters">14</span><span class="fact-label">provider adapters</span></li>
+        <li><span class="fact-value" data-fact="prismaModels">120</span><span class="fact-label">database models</span></li>
+        <li><span class="fact-value" data-fact="glossaryEntries">99</span><span class="fact-label">glossary entries</span></li>
       </ul>
-      <p class="note">
-        If a busy-looking screen makes you think “surely that could be simpler” — that is a
-        conversation worth having, and a large part of why this is being shown while it is still
-        rough.
-      </p>
-    </section>
+    </div>
+  </section>
 
-    <section class="card" id="testers" aria-labelledby="h-testers">
-      <h2 id="h-testers">Becoming a tester</h2>
-      <p>
-        Anyone can apply. Testers get an early build, an honest view of what is broken, and a say in
-        what gets fixed first.
-      </p>
-      <p class="note">
-        Ideally you trade, or you have built trading tools, and you are comfortable saying when
-        something is wrong in specific terms rather than generally.
-      </p>
-      <p>
-        There is no application form yet. The fastest route is the Discord invite above — say hello
-        and mention you would like to test. That is the whole application.
-      </p>
-      <p>
-        <a class="cta" href="https://discord.gg/8gRFkhbbfg">Join the Discord</a>
-        <a class="cta secondary" href="https://www.reddit.com/r/TradingCommandSuite/">Ask on Reddit</a>
-      </p>
-    </section>
+  <section id="what" aria-labelledby="what-title">
+    <div class="wrap">
+      <p class="eyebrow">What it does</p>
+      <h2 id="what-title">Three things it does that most trading tools don't</h2>
+      <p class="section-sub">A self-hosted application: it holds no money, is not a broker and settles
+      nothing. It connects to brokers and data providers with credentials you supply, and places orders
+      through your own MetaTrader 5 terminal.</p>
+      <div class="cards">
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke-linecap="round"/><path d="M8 16v-5M12 16V8M16 16v-3" stroke-linecap="round"/></svg>
+          <h3>Score a market</h3>
+          <p>Protocols built from directives, each with its own weight. Ten accounts of why a symbol
+          scored what it scored — not one number and a shrug.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8 7l8 4M16 13l-8 4" stroke-linecap="round"/></svg>
+          <h3>Trace a decision</h3>
+          <p>Every order carries a chain back through the gate, the score and the directive that caused
+          it. Queryable, not a log file you grep at midnight.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7l7-4z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Test before you trust</h3>
+          <p>Backtesting and side-by-side A/B comparison. A verdict refuses to name a winner on a
+          sample too small to support one.</p>
+        </article>
+      </div>
+      <p class="aside" style="margin-top:1.6rem">No projected returns, no up-and-to-the-right chart.
+      Every claim on this page is checkable in the repository.</p>
+    </div>
+  </section>
 
-    <section class="card" id="status-block" aria-labelledby="h-status">
-      <h2 id="h-status">Status of this page</h2>
-      <table class="status">
-        <tr><th>Page purpose</th><td>Show real screens from the early alpha, and invite testers and community.</td></tr>
-        <tr><th>Audience</th><td>Traders and system builders. Terms are defined above; nothing else is assumed.</td></tr>
-        <tr><th>Content status</th><td><b>draft</b> — complete and link-checked; awaiting publication.</td></tr>
-        <tr><th>Validation</th><td>Screenshots are captures of a real build against demo accounts. <b>No performance claim of any kind is made or implied</b> by this page.</td></tr>
-        <tr><th>Last reviewed</th><td>2026-09-29</td></tr>
-        <tr><th>Numbers</th><td>Counts are stated as deliberate floors (<em>“more than 100”</em>) rather than exact figures, so they stay true as the platform grows.</td></tr>
-      </table>
-    </section>
+  <section id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <p class="eyebrow">Screenshots</p>
+      <h2 id="screens-title">What it actually looks like</h2>
+      <p class="section-sub">Unretouched captures from a running installation.
+        <a href="showcase/">All 17 screens &rarr;</a></p>
+      <figure class="watch">
+        <a href="https://www.youtube.com/watch?v=aBFBvRFL17w&amp;t=232s">
+          <img src="showcase/assets/video-overview.jpg" width="1280" height="300"
+               alt="Video walkthrough: the app's landing page, its API-online indicator and the Enter Dashboard button.">
+        </a>
+        <figcaption>A walkthrough of the running app —
+          <a href="https://www.youtube.com/watch?v=aBFBvRFL17w&amp;t=232s">watch on YouTube</a></figcaption>
+      </figure>
+      <div class="gallery">
+        <figure>
+          <img loading="lazy" src="showcase/assets/protocols-ladder.png" width="1889" height="896" alt="Protocols ladder, ranked by score">
+          <figcaption>Protocols, ranked — and why</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="showcase/assets/signals.png" width="1898" height="908" alt="Signal queue with the gate decision for each">
+          <figcaption>Signals, with the gate's decision</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="showcase/assets/risk-controls.png" width="1903" height="899" alt="Risk controls page">
+          <figcaption>Risk controls — caps you can see</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-    <section class="card" id="disclaimer" aria-labelledby="h-disclaimer">
-      <h2 id="h-disclaimer">Please read</h2>
-      <p class="note">
-        Trading Command Suite is software for analysis and automation. <b>It does not provide
-        financial, investment, tax or legal advice, and nothing on this page is advice or a
-        recommendation to trade.</b> It is in alpha and is not ready to be relied on with real money.
-        Anything you trade is your decision and your risk. Figures visible in the screenshots come
-        from a demo account and an early build, and are shown to illustrate the interface only.
-      </p>
-    </section>
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="eyebrow">Getting it</p>
+      <h2 id="install-title">Source install, two tracks</h2>
+      <p class="section-sub">There is no installer yet. Access to the source is granted on request —
+      choose how far you want to go once you have it: the first track is ten minutes, the second is
+      where trading actually happens.</p>
+      <div class="tracks">
+        <article class="track">
+          <span class="tag">Track A · ~10 minutes</span>
+          <h3>Web + API</h3>
+          <p>Needs MySQL and Node.js. You get every page, the database, scoring, backtesting and charts.</p>
+        </article>
+        <article class="track">
+          <span class="tag">Track B · full stack</span>
+          <h3>Adds live trading</h3>
+          <p>Adds Windows, MetaTrader 5 and a broker account — live prices, positions and order
+          placement. MetaTrader 5 is <strong>not</strong> required to run the app, only to trade through it.</p>
+        </article>
+      </div>
+      <p style="margin-top:1.5rem"><a class="cta secondary" href="#access">How to get access</a>
+        &nbsp; <span class="micro">The source is not published — access is granted on request.</span></p>
+    </div>
+  </section>
 
-    <footer class="end">
-      <nav class="cta-row" aria-label="Follow the project">
-        <a class="cta secondary" href="https://discord.gg/8gRFkhbbfg">Discord</a>
-        <a class="cta secondary" href="https://www.reddit.com/r/TradingCommandSuite/">Reddit</a>
-      </nav>
-      <p>Trading Command Suite — early alpha. © 2026. Trading Command Suite and MetaStack are trade
-        marks of the author; no trade mark rights are granted by anything on this page.</p>
-    </footer>
+  <section id="access" aria-labelledby="access-title">
+    <div class="wrap">
+      <p class="eyebrow">Access</p>
+      <h2 id="access-title">The source is not published — ask, and you can read it</h2>
+      <p class="section-sub">This is not a paywall. It is an introduction: you get identified, you get
+      the repository, and we end up talking. Nothing about the product is being moved behind a price.</p>
 
-  </main>
-</div>
-<!--
-  WHY THERE IS NO TESTER FORM YET, and what to use when there is one.
+      <div class="pair">
+        <article class="yes">
+          <h3>What stays free, always</h3>
+          <ul>
+            <li><strong>Using it</strong> — there is no paid edition and no crippled build.</li>
+            <li><strong>Safety</strong> — stops, exits, risk controls, position sizing and position
+              management are never withheld or paywalled. A tool whose brake pedal costs extra is not
+              a tool.</li>
+            <li><strong>Reading the code</strong> — ask and it is yours to read, with the AGPL
+              applying to everyone who receives it.</li>
+            <li><strong>This site</strong> — what it does, how it is measured, and what is not proven.</li>
+          </ul>
+        </article>
+        <article class="no">
+          <h3>What I have stopped doing</h3>
+          <ul>
+            <li><strong>Publishing the source.</strong> A scoring approach that took hundreds of hours
+              was being cloned far more than it was read — 187 unique cloners against 13 unique
+              visitors in a fortnight. That is automated collection, not readers.</li>
+            <li><strong>Open downloads.</strong> There is no installer yet, and there will not be a
+              public one — see the packaging work.</li>
+          </ul>
+        </article>
+      </div>
 
-  A page hosted on GitHub Pages CANNOT process a form: Pages is static, so there is nothing to
-  receive a submission. A form needs a home with a backend.
+      <h3 style="margin-top:2rem">How to ask</h3>
+      <p>Two routes, both free and both answered by me personally:</p>
+      <ul>
+        <li><strong>Email</strong> — <a href="mailto:mail@ryanbayne.uk?subject=Trading%20Command%20Suite%20%E2%80%94%20access%20request&amp;body=Name%3A%0AWhat%20you%20trade%3A%0AWhich%20broker%20or%20platform%3A%0AWhat%20you%20would%20like%20to%20do%20with%20it%3A%0A">mail@ryanbayne.uk</a>
+          with the subject <em>Trading Command Suite — access request</em>. Tell me what you trade,
+          which broker or platform, and what you want from it.</li>
+        <li><strong>Discord</strong> — <a href="https://discord.gg/8gRFkhbbfg">join the server</a> and
+          say hello. It is the fastest route and where testers talk to each other.</li>
+      </ul>
+      <p class="micro">I am one person. Replies can take a day or two. If you ask and hear nothing,
+      ask again — it is a mailbox, not a queue that clears itself.</p>
+    </div>
+  </section>
 
-    1. DISCORD  🟢 in use now
-       Zero infrastructure. The community already exists, it doubles as the place testers talk to
-       each other, and it costs nothing to run or maintain.
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <p class="eyebrow">Honesty</p>
+      <h2 id="proof-title">What is proven, and what is not</h2>
+      <p class="section-sub">Stated explicitly, because the opposite is the norm in trading software.</p>
+      <div class="pair">
+        <article class="yes">
+          <h3>Proven</h3>
+          <ul>
+            <li>The pipeline runs end to end: scoring, gating, dispatch.</li>
+            <li>A decision trail exists from each trade back to the directive that caused it.</li>
+            <li>Guards fail the build when a settled rule is broken again.</li>
+          </ul>
+        </article>
+        <article class="no">
+          <h3>Not proven</h3>
+          <ul>
+            <li>That any of it is profitable. There is no performance claim here.</li>
+            <li>That backtest output predicts anything — it is a simulation, not a forecast.</li>
+            <li>That a number on screen is right: plausible output with no error is this project's known failure mode.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    2. A HOSTED FORM (e.g. a Google Form)
-       Worth adding only when applications need capturing separately from the Discord conversation.
-       ⚠️ Keep applicant details off the public internet.
+  <section id="coming" aria-labelledby="coming-title">
+    <div class="wrap">
+      <p class="eyebrow">Not in this release</p>
+      <h2 id="coming-title">Held back on purpose</h2>
+      <p class="section-sub">These pages already exist and run in the codebase. They are withheld from
+      the first release so that what you do see is small enough to judge honestly. Each pack is
+      switched on when it is ready — not when it is merely interesting.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Backtesting suite</h3>
+          <p>Test a protocol against years of bars before it is allowed near an account —
+          snapshots, replay, walk-forward survivors and experiment comparison.</p>
+        </article>
+        <article class="card">
+          <h3>Research depth</h3>
+          <p>Notes with structured prompts, earnings whispers, correlation heatmaps, a daily
+          briefing and per-symbol stock reports.</p>
+        </article>
+        <article class="card">
+          <h3>Protocol authoring</h3>
+          <p>Build a protocol, compare two head to head, trail its activity, and open a directive
+          to see the maths and the market data behind it.</p>
+        </article>
+        <article class="card">
+          <h3>Trading tactics</h3>
+          <p>A speed scanner, paired A/B strategies, limit-order plans, market-context indicators
+          and a performance lab.</p>
+        </article>
+        <article class="card">
+          <h3>Planning</h3>
+          <p>Objectives, trading styles and a light personal-finance view across registered
+          accounts.</p>
+        </article>
+        <article class="card">
+          <h3>Account and system depth</h3>
+          <p>Data vendors, registered movers, the system log, platform comparisons and a
+          capability map.</p>
+        </article>
+        <article class="card">
+          <h3>Strategy screens</h3>
+          <p>Day's top winners and losers, ranked against your own registered universe rather
+          than the whole market.</p>
+        </article>
+      </div>
+      <p style="margin-top:1.5rem">Every withheld page, with the reason it is withheld, is tracked in
+      the open — and if you want to see what is behind a pack,
+      <a href="#access">ask for access</a>.</p>
+    </div>
+  </section>
 
-    3. GITHUB ISSUE FORM  ⚠️ avoid for this
-       GitHub's native forms create a PUBLIC issue and require a GitHub account, so an applicant's
-       contact details would be world-readable. The right tool for a bug report, the wrong one for
-       personal data.
--->
+  <section id="talk" aria-labelledby="talk-title">
+    <div class="wrap">
+      <p class="eyebrow">Where to talk about it</p>
+      <h2 id="talk-title">One place per kind of thing</h2>
+      <p class="section-sub">No mailing list, no newsletter — so an answer stays findable.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Discussions</h3>
+          <p>Questions, ideas and polls. The
+          <a href="https://discord.gg/8gRFkhbbfg">roadmap post</a>
+          is where priorities are argued about.</p>
+        </article>
+        <article class="card">
+          <h3>Discord</h3>
+          <p>Where testers talk to each other, and the fastest way to get an answer:
+          <a href="https://discord.gg/8gRFkhbbfg">join the Discord</a>.</p>
+        </article>
+        <article class="card">
+          <h3>Reddit</h3>
+          <p>Progress notes and screenshots at
+          <a href="https://www.reddit.com/r/TradingCommandSuite/">r/TradingCommandSuite</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Trading Command Suite</h4>
+        <p>Built by <a href="https://ryanbayne.uk">Ryan Bayne</a> ·
+          <a href="https://fifecic.scot">FifeCIC</a></p>
+        <p>Copyright (C) 2026 Ryan Bayne / FifeCIC. Licensed under the
+          <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3.0</a> — no warranty, as set
+          out in sections 15–17. Engineered and maintained by one person; reviews may take time.</p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="#access">Get source access</a></li>
+          <li><a href="#access">How to ask</a></li>
+          <li><a href="showcase/">Screenshots</a></li>
+          <li><a href="support/">Support the project</a></li>
+          <li><a href="https://github.com/FifeCIC/trading-command-suite-free/blob/main/DISCLAIMER.md">Disclaimer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://discord.gg/8gRFkhbbfg">Discord</a></li>
+          <li><a href="https://www.reddit.com/r/TradingCommandSuite/">Reddit</a></li>
+          <li><a href="#coming">What is not released yet</a></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin:0">Not financial advice. Test on a demo account.</p>
+  </div>
+</footer>
 </body>
 </html>

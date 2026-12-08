@@ -1,92 +1,60 @@
-# Trading Command Suite — Free Edition
+# Trading Command Suite - public site
 
-**Pre-release — nothing is downloadable yet.**
+**This repository holds only the public website. It does not hold the application source.**
 
-This repository will host:
-
-- **Releases** of the free edition (Windows desktop) — see *Releases* when the first build ships
-- **Public documentation** for the free edition and the full product (wiki + pages)
-- **Roadmap and release notes** for the free edition
-
-The application source is **not** published here — releases are built from the private development
-repository, and this repo is a publishing surface.
-
-Licensing terms are not yet published.
-
-*Status: October 2026 — the free edition is under development; documentation is being prepared.*
+**Site: https://fifecic.github.io/trading-command-suite-free/**
 
 ---
 
-## What the free edition is
+## What this is
 
-**The free edition is the foundation layer of a larger project — not a cut-down demo.**
+The project site: what the product does, screenshots from a running build, the measured facts the
+build can prove, and how to ask for access.
 
-It ships the working half of a trading workstation: market data, research, watchlists, position
-monitoring, a trade journal, risk controls and planning. Everything a trader uses *around* a
-decision is here, and it is meant to be used daily in its own right.
+Published from `docs/` on the `main` branch by GitHub Pages.
 
-The platform is built in layers on purpose. The free edition is the base layer, and the full product
-extends **the same application** rather than replacing it — so what you learn here carries forward.
+## The source is not published
 
-| Layer | What it covers |
-|---|---|
-| **Foundation** *(the free edition)* | Data, research, watchlists, positions, journal, risk controls, planning |
-| **Product** *(builds on the foundation)* | The decision engine — scoring, protocols, signals and automation |
+Since **2026-12-08** the application source lives in a private repository. Access is **granted to a
+person on request** - it is not sold, and it is not a paywall.
 
-## What's included
+The reason is recorded rather than implied: the scoring approach took hundreds of hours to arrive at,
+and the repository's traffic did not match its readership. Over a fortnight it took **1,352 clones from
+187 unique cloners** against **36 page views from 13 unique visitors**. Clones an order of magnitude
+above views is automated collection, not readers.
 
-| Area | Pages |
-|---|---|
-| **Dashboard** | Dashboard |
-| **Accounts** | Portfolio (Trading 212) |
-| **Watchlists** | Active Symbols · Watchlists |
-| **Research** | Symbols Browser · Screener · News Intel · Earnings Calendar · Market Correlations · Notes · Recently Analysed |
-| **Trading** | Positions Monitor · MT5 Trading · Trade Journal · Trading Plans · Market Context · Trading Performance · Calculators |
-| **Protocols** | Protocol Queue |
-| **Planner** | Objectives · Trading Styles · Personal Finances |
-| **Education** | Glossary · Education Settings |
-| **Status** | Setup & Diagnostics · Scheduled Jobs |
-| **Settings** | Trading · Risk Controls · Appearance · Theme Packs · User Preferences · Education |
-
-> This list is derived from the app's own navigation and edition manifest, so it reflects what a
-> build actually ships rather than a description written alongside it.
-
-## What is built on this foundation
-
-The full product adds the decision engine on top of the surfaces above. These are working
-capabilities, not plans:
-
-| Capability | What it does |
-|---|---|
-| **Automatic trade signals** | Protocols assembled from directives score the market on a scheduled cycle and emit signals, instead of waiting for a hand-built setup |
-| **Bots that open *and* close positions** | A trading bot acts on a signal — placing the order, setting stop-loss and take-profit, and managing the exit when the position reaches its target, its stop, or its time limit |
-| **Decision trail** | Every trade can be traced backwards — trade → dispatch → gate → score → directive → market data — so a fill can be explained rather than guessed at |
-| **Multi-broker routing** | One adapter layer spanning MetaTrader 5 and a range of FX, equity, crypto and macro providers, so a strategy is not tied to a single venue |
-| **A/B protocol comparison** | Two variants of a protocol run side by side with recorded lineage, so a change to the approach can be measured rather than assumed |
-
-The free edition shows you the positions, the journal and the risk picture. The full product is what
-*takes* the positions — and the two are the same application at different depths.
-
-## 📸 See what it looks like
-
-Screenshots from the **early alpha** are published in the gallery — the scoring and protocol views,
-risk controls, watchlists, news and the research surfaces. They are deliberately from an **early
-build**: the app has moved on a long way since, and seeing how far is part of the point.
-
-**→ [Screenshots from the early alpha](https://fifecic.github.io/trading-command-suite-free/)**
-
-## 💬 Community
+## How to ask for access
 
 | | |
 |---|---|
-| **Discord** | <https://discord.gg/8gRFkhbbfg> — questions, feedback, **and how to become a tester** |
-| **Reddit** | <https://www.reddit.com/r/TradingCommandSuite/> — public discussion |
+| **Email** | mail@ryanbayne.uk - subject *Trading Command Suite - access request* |
+| **Discord** | https://discord.gg/8gRFkhbbfg - the fastest route, and where testers talk |
+| **Reddit** | https://www.reddit.com/r/TradingCommandSuite/ |
 
-There is **no tester application form** — the Discord *is* the application. Say hello and mention you
-would like to test. Anyone is welcome.
+Tell me what you trade, which broker or platform you use, and what you want from it.
 
-## ⚠️ Before you use anything here
+## What stays free, always
+
+- **Using the software** - there is no cut-down edition and no crippled build.
+- **Safety** - stops, exits, risk controls, position sizing and position management are never
+  withheld or paywalled. A tool whose brake pedal costs extra is not a tool.
+- **Reading the code** - ask and the repository is yours to read. AGPL-3.0 applies to everyone who
+  receives the software, including its network clause.
+
+## Before you use anything here
 
 Trading Command Suite is software for analysis and automation. It does **not** provide financial,
-investment, tax or legal advice, and nothing in this repository or in the gallery is a recommendation
-to trade. The free edition is **pre-release** and is not ready to be relied on with real money.
+investment, tax or legal advice, and nothing on this site or in the gallery is a recommendation to
+trade. It is **pre-release** and is not ready to be relied on with real money.
+
+No strategy it ships with has been shown to be profitable. Use a demo account until you can explain
+every order the system places.
+
+The canonical terms are in DISCLAIMER.md in this repository.
+
+## Licence
+
+The website content in this repository is published as part of the project. The application source is
+licensed **AGPL-3.0**; see the licence text once you have access.
+
+Copyright (C) 2026 Ryan Bayne / FifeCIC.

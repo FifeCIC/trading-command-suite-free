@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ⚠️ <base> IS LOAD-BEARING. GitHub Pages serves this file at whatever path was NOT found, so a
+  relative link like `showcase/` would resolve to /Trading-Command-Suite/typo/path/showcase/ — also
+  not found. That made every escape route on this page dead, which is worse than the default 404.
+  With a base, `./` and `showcase/` resolve against the site root no matter the request path.
+-->
+<base href="/Trading-Command-Suite/">
+<title>Page not found — Trading Command Suite</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<!--
+  Served by GitHub Pages for any path that does not exist. GitHub's default 404 is unbranded, which
+  makes a broken link look like a broken project — the one moment a visitor is most likely to leave.
+-->
+<style>
+  /* ⚠️ DARK ALWAYS, matching site/index.html and site/showcase/ (owner report 2026-11-15).
+     This page used to follow the OPERATING SYSTEM's preference, so a visitor on a light desktop
+     got a light 404 from a dark site — the same identity break it was reported on the showcase.
+     The site commits to one palette: no prefers-color-scheme branch here, deliberately. */
+  :root {
+    color-scheme: dark;
+    --bg: #000000; --ink: #e5e7eb; --ink-soft: #a1a9b5; --link: #2dd4bf;
+    --risk-bg: #1c0f0e; --risk-border: #ff6b5e; --risk-ink: #ffd9d5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 1.25rem 4rem; max-width: 42rem;
+         background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+  p { margin: 0.6rem 0; }
+  .soft { color: var(--ink-soft); }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--risk-border); outline-offset: 2px; }
+  ul { padding-left: 1.2rem; }
+  .risk { margin-top: 1.5rem; padding: 0.9rem 1rem; background: var(--risk-bg);
+          border: 2px solid var(--risk-border); border-radius: 6px; }
+  .risk p { color: var(--risk-ink); margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>That page doesn’t exist</h1>
+  <p class="soft">The link may be out of date, or the page may have been renamed.</p>
+
+  <p>Try one of these:</p>
+  <ul>
+    <li><a href="./">The project page</a> — what it is, and what it is not</li>
+    <li><a href="showcase/">Screenshots from the alpha</a> — 17 captioned screens</li>
+    <li><a href="https://fifecic.github.io/trading-command-suite-free/sitemap.xml">Sitemap</a> — every page on this site</li>
+    <li><a href="./#access">How to get source access</a> — the source is not published</li>
+    <li><a href="./#coming">What is not released yet</a> — the withheld packs</li>
+    <li><a href="support/">Support the project</a> — the app is free and has no income</li>
+  </ul>
+
+  <div class="risk">
+    <p><strong>Not financial advice.</strong> This software is not configured to profit by default.
+    If you came here looking for the risk terms, they are in the
+    <a href="https://github.com/FifeCIC/trading-command-suite-free/blob/main/DISCLAIMER.md">financial disclaimer</a>.</p>
+  </div>
+</main>
+</body>
+</html>
