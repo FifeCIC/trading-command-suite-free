@@ -6,55 +6,48 @@
 
 ---
 
-## What this is
+## The model, in one table
 
-The project site: what the product does, screenshots from a running build, the measured facts the
-build can prove, and how to ask for access.
+| Tier | What you get | Price | State |
+|---|---|---|---|
+| **Hosted** | Use the whole product in a browser. No source | **Free**, registration only | in build |
+| **Source** | The code, with a commercial licence for one end product | **Paid** (CodeCanyon) | preparing |
+| **Packaged** | Finished products on Steam - a trading game and a support tool | **Paid** (Steam) | later |
 
-Published from `docs/` on the `main` branch by GitHub Pages.
+Free to **use**. The source is the product you **buy**. Those are different things on purpose.
 
-## The source is not published
+## Why the source stopped being free
 
-Since **2026-12-08** the application source lives in a private repository. Access is **granted to a
-person on request** - it is not sold, and it is not a paywall.
+A scoring approach that took hundreds of hours was being taken far more than it was read: the
+repository took **1,352 clones from 187 unique cloners** in a fortnight against **36 page views from 13
+unique visitors**. Clones an order of magnitude above views is automated collection, not readers.
 
-The reason is recorded rather than implied: the scoring approach took hundreds of hours to arrive at,
-and the repository's traffic did not match its readership. Over a fortnight it took **1,352 clones from
-187 unique cloners** against **36 page views from 13 unique visitors**. Clones an order of magnitude
-above views is automated collection, not readers.
+And it does not work to give the artefact away and sell it at the same time. A Steam packaging only
+makes sense if the source is a licensed product rather than a free download.
 
-## How to ask for access
+## Never paywalled, in any tier
+
+- **Safety** - stops, exits, risk controls, position sizing and position management.
+- **The honest facts** - what is measured, and what is not proven.
+- **Nothing is hidden to create a market.** What is unreleased is unfinished, not withheld for a price.
+
+## Register interest
 
 | | |
 |---|---|
-| **Email** | mail@ryanbayne.uk - subject *Trading Command Suite - access request* |
-| **Discord** | https://discord.gg/8gRFkhbbfg - the fastest route, and where testers talk |
+| **Email** | mail@ryanbayne.uk - subject *Trading Command Suite - interest* |
+| **Discord** | https://discord.gg/8gRFkhbbfg - the hosted tier is announced here first |
 | **Reddit** | https://www.reddit.com/r/TradingCommandSuite/ |
 
-Tell me what you trade, which broker or platform you use, and what you want from it.
-
-## What stays free, always
-
-- **Using the software** - there is no cut-down edition and no crippled build.
-- **Safety** - stops, exits, risk controls, position sizing and position management are never
-  withheld or paywalled. A tool whose brake pedal costs extra is not a tool.
-- **Reading the code** - ask and the repository is yours to read. AGPL-3.0 applies to everyone who
-  receives the software, including its network clause.
+Say which tier you are interested in, what you trade, and which broker or platform you use.
 
 ## Before you use anything here
 
 Trading Command Suite is software for analysis and automation. It does **not** provide financial,
-investment, tax or legal advice, and nothing on this site or in the gallery is a recommendation to
-trade. It is **pre-release** and is not ready to be relied on with real money.
-
-No strategy it ships with has been shown to be profitable. Use a demo account until you can explain
-every order the system places.
+investment, tax or legal advice. It is **pre-release** and is not ready to be relied on with real
+money. No strategy it ships with has been shown to be profitable. Use a demo account until you can
+explain every order the system places.
 
 The canonical terms are in DISCLAIMER.md in this repository.
-
-## Licence
-
-The website content in this repository is published as part of the project. The application source is
-licensed **AGPL-3.0**; see the licence text once you have access.
 
 Copyright (C) 2026 Ryan Bayne / FifeCIC.
